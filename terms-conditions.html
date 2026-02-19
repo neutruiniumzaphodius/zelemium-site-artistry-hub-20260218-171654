@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Agency – Innovative Design & Development</title>
+    <meta name="description" content="Creative agency offering cutting‑edge web design, development, and branding services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary:#1a73e8;
+            --secondary:#ff6f61;
+            --bg:#f9fafb;
+            --text:#111827;
+            --white:#ffffff;
+            --gray-100:#f3f4f6;
+            --gray-200:#e5e7eb;
+            --gray-300:#d1d5db;
+            --gray-800:#1f2937;
+            --radius:8px;
+            --space-4:0.25rem;
+            --space-8:0.5rem;
+            --space-12:0.75rem;
+            --space-16:1rem;
+            --space-24:1.5rem;
+            --space-32:2rem;
+            --transition:0.3s ease;
+        }
+        *, *::before, *::after {box-sizing:border-box;}
+        body {
+            margin:0;
+            font-family:'Inter',sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.6;
+        }
+        a {color:inherit; text-decoration:none;}
+        img {max-width:100%; height:auto; display:block;}
+        .container {width:90%; max-width:1200px; margin:auto;}
+        header {
+            background:var(--primary);
+            color:var(--white);
+            padding:var(--space-24) var(--space-8);
+        }
+        .skip-link {
+            position:absolute;
+            top:-40px;
+            left:0;
+            background:var(--secondary);
+            color:var(--white);
+            padding:var(--space-8);
+            z-index:100;
+            transition:top var(--transition);
+        }
+        .skip-link:focus {top:0;}
+        nav {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .nav-links {
+            list-style:none;
+            display:flex;
+            gap:var(--space-16);
+            margin:0;
+            padding:0;
+        }
+        .nav-links a {
+            color:var(--white);
+            font-weight:600;
+            transition:color var(--transition);
+        }
+        .nav-links a:hover,
+        .nav-links a:focus {color:var(--secondary);}
+        .hero {
+            text-align:center;
+            padding:var(--space-32) var(--space-8);
+            background:linear-gradient(135deg, var(--primary), var(--secondary));
+            color:var(--white);
+        }
+        .hero h1 {font-size:2.5rem; margin-bottom:var(--space-12);}
+        .hero p {font-size:1.125rem; margin-bottom:var(--space-24);}
+        .btn-primary {
+            background:var(--white);
+            color:var(--primary);
+            border:none;
+            padding:var(--space-12) var(--space-24);
+            border-radius:var(--radius);
+            font-weight:600;
+            cursor:pointer;
+            transition:background var(--transition), color var(--transition);
+        }
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background:var(--secondary);
+            color:var(--white);
+        }
+        .breadcrumbs {
+            font-size:0.875rem;
+            margin:var(--space-8) 0;
+        }
+        .breadcrumbs a {color:var(--gray-800);}
+        .section {padding:var(--space-32) var(--space-8);}
+        .section h2 {font-size:2rem; margin-bottom:var(--space-16);}
+        .grid {
+            display:grid;
+            gap:var(--space-16);
+        }
+        .services .grid {grid-template-columns:repeat(auto-fit, minmax(250px,1fr));}
+        .services .card {
+            background:var(--white);
+            border:1px solid var(--gray-200);
+            border-radius:var(--radius);
+            padding:var(--space-16);
+            text-align:center;
+            transition:transform var(--transition);
+        }
+        .services .card:hover,
+        .services .card:focus-within {transform:translateY(-4px);}
+        .services .icon {
+            font-size:2rem;
+            margin-bottom:var(--space-8);
+            color:var(--primary);
+        }
+        .about .grid {grid-template-columns:1fr 1fr;}
+        .about img {border-radius:var(--radius);}
+        .portfolio .grid {grid-template-columns:repeat(auto-fit, minmax(280px,1fr));}
+        .portfolio .card {
+            position:relative;
+            overflow:hidden;
+            border-radius:var(--radius);
+        }
+        .portfolio .card img {transition:transform var(--transition);}
+        .portfolio .card:hover img,
+        .portfolio .card:focus-within img {transform:scale(1.05);}
+        .portfolio .overlay {
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.5);
+            color:var(--white);
+            opacity:0;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            gap:var(--space-8);
+            transition:opacity var(--transition);
+        }
+        .portfolio .card:hover .overlay,
+        .portfolio .card:focus-within .overlay {opacity:1;}
+        .contact form {
+            background:var(--white);
+            padding:var(--space-24);
+            border-radius:var(--radius);
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+            max-width:600px;
+            margin:auto;
+        }
+        .contact .field-group {
+            display:flex;
+            flex-direction:column;
+            margin-bottom:var(--space-12);
+        }
+        .contact label {
+            margin-bottom:var(--space-4);
+            font-weight:600;
+        }
+        .contact input,
+        .contact textarea,
+        .contact select {
+            padding:var(--space-8);
+            border:1px solid var(--gray-300);
+            border-radius:var(--radius);
+            font-family:inherit;
+        }
+        .contact textarea {resize:vertical;}
+        footer {
+            background:var(--gray-800);
+            color:var(--white);
+            padding:var(--space-24) var(--space-8);
+            text-align:center;
+        }
+        footer a {color:var(--secondary);}
+        @media (prefers-reduced-motion: reduce) {
+            * {transition:none !important;}
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header>
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <nav aria-label="Breadcrumbs" class="breadcrumbs container">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li aria-current="page">Landing</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Innovative Design & Development</h1>
+                <p>Transforming ideas into stunning digital experiences.</p>
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Get Started</button>
+            </div>
+        </section>
+
+        <section class="services section" id="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="grid">
+                    <div class="card" tabindex="0">
+                        <div class="icon" aria-hidden="true">🖥️</div>
+                        <h3>Web Development</h3>
+                        <p>Responsive, performant, and SEO‑friendly websites.</p>
+                    </div>
+                    <div class="card" tabindex="0">
+                        <div class="icon" aria-hidden="true">🎨</div>
+                        <h3>UI/UX Design</h3>
+                        <p>Intuitive interfaces that delight users.</p>
+                    </div>
+                    <div class="card" tabindex="0">
+                        <div class="icon" aria-hidden="true">⚙️</div>
+                        <h3>Automation</h3>
+                        <p>Streamline workflows with custom scripts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <div class="grid">
+                    <div>
+                        <p>We are a forward‑thinking agency that blends creativity with technology. Our team of designers, developers, and strategists works collaboratively to deliver solutions that drive growth.</p>
+                        <p>From concept to launch, we ensure every project is built with precision, scalability, and user‑centered design at its core.</p>
+                    </div>
+                    <div>
+                        <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Creative team brainstorming in a modern office" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio section" id="portfolio">
+            <div class="container">
+                <h2>Our Portfolio</h2>
+                <div class="grid">
+                    <div class="card" tabindex="0">
+                        <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="E‑commerce website screenshot" loading="lazy">
+                        <div class="overlay">
+                            <h3>E‑Commerce Platform</h3>
+                            <p>Full‑stack solution with custom checkout flow.</p>
+                        </div>
+                    </div>
+                    <div class="card" tabindex="0">
+                        <img src="https://images.pexels.com/photos/3182749/pexels-photo-3182749.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Corporate branding mockup" loading="lazy">
+                        <div class="overlay">
+                            <h3>Brand Identity</h3>
+                            <p>Logo, typography, and visual system.</p>
+                        </div>
+                    </div>
+                    <div class="card" tabindex="0">
+                        <img src="https://images.pexels.com/photos/3182761/pexels-photo-3182761.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mobile app interface design" loading="lazy">
+                        <div class="overlay">
+                            <h3>Mobile App</h3>
+                            <p>User‑centric design for iOS & Android.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <form action="#" method="post" novalidate>
+                    <div class="field-group">
+                        <label for="name">Name<span aria-hidden="true">*</span></label>
+                        <input type="text" id="name" name="name" required aria-required="true" placeholder="Your full name">
+                    </div>
+                    <div class="field-group">
+                        <label for="email">Email<span aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required aria-required="true" placeholder="you@example.com">
+                    </div>
+                    <div class="field-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Brief subject">
+                    </div>
+                    <div class="field-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">Select a category</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Support</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="message">Message<span aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="Your message"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> Creative Agency. All rights reserved.</p>
+            <nav aria-label="Footer navigation">
+                <ul class="nav-links" style="justify-content:center;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

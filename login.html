@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Crafts | Handcrafted Greeting Cards & Gifts</title>
+    <meta name="description" content="Explore our collection of handcrafted greeting cards, gift boxes, and personalized stationery crafted with love and premium materials.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --font-primary: 'Montserrat', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            --color-primary: #2c3e50;
+            --color-secondary: #e74c3c;
+            --color-bg: #fdfdfd;
+            --color-text: #2d2d2d;
+            --color-muted: #7f8c8d;
+            --space-xxs: 0.25rem;
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --radius-sm: 0.4rem;
+            --radius-md: 0.6rem;
+            --transition: 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--color-secondary);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        header {
+            background: var(--color-primary);
+            color: #fff;
+            padding: var(--space-lg) var(--space-sm);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-secondary);
+            color: #fff;
+            padding: var(--space-xs) var(--space-sm);
+            z-index: 100;
+            transition: top var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .nav-toggle {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: var(--space-sm);
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: var(--space-xl) var(--space-sm);
+            background: linear-gradient(rgba(44,62,80,0.8), rgba(44,62,80,0.8)), url('hero-bg.jpg') center/cover no-repeat;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero .cta {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: #fff;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            padding: var(--space-xl) var(--space-sm);
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin: var(--space-sm);
+            color: var(--color-primary);
+        }
+
+        .feature-card p {
+            margin: 0 var(--space-sm) var(--space-sm);
+        }
+
+        .feature-card a {
+            display: block;
+            text-align: center;
+            padding: var(--space-xs);
+            background: var(--color-primary);
+            color: #fff;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .testimonials {
+            background: #f8f9fa;
+            padding: var(--space-xl) var(--space-sm);
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-family: var(--font-heading);
+            margin-bottom: var(--space-lg);
+            color: var(--color-primary);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .testimonial-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: -10px;
+            left: var(--space-sm);
+            font-size: 2rem;
+            color: var(--color-secondary);
+        }
+
+        .testimonial-card p {
+            margin: 0 0 var(--space-sm);
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        footer {
+            background: var(--color-primary);
+            color: #fff;
+            text-align: center;
+            padding: var(--space-lg) var(--space-sm);
+        }
+
+        .footer-nav {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-nav a {
+            color: #fff;
+            margin: 0 var(--space-xs);
+        }
+
+        .social-icons a {
+            margin: 0 var(--space-xs);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+                background: var(--color-primary);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: var(--space-sm) 0;
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-menu li {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header>
+        <div class="container">
+            <nav aria-label="Primary navigation">
+                <a href="/" class="nav-brand">Artisan Crafts</a>
+                <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <ul class="nav-menu" id="primary-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/products.html">Products</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="hero-heading">
+            <h1 id="hero-heading">Welcome to Artisan Crafts</h1>
+            <p>Handcrafted greeting cards, gift boxes, and personalized stationery made with love.</p>
+            <a href="/products.html" class="cta">Explore Our Collections</a>
+        </section>
+
+        <section class="features" aria-label="Featured Products">
+            <article class="feature-card">
+                <img src="images/card1.jpg" alt="Elegant floral greeting card with embossed details">
+                <h3>Floral Elegance Card</h3>
+                <p>Delicate pastel tones with a subtle floral emboss, perfect for any occasion.</p>
+                <a href="/products.html#floral-elegance">View Details</a>
+            </article>
+            <article class="feature-card">
+                <img src="images/card2.jpg" alt="Rustic wooden-themed greeting card with laser-cut patterns">
+                <h3>Rustic Wood Card</h3>
+                <p>Rich earthy hues and a handcrafted wood texture for a warm, natural feel.</p>
+                <a href="/products.html#rustic-wood">View Details</a>
+            </article>
+            <article class="feature-card">
+                <img src="images/card3.jpg" alt="Modern abstract greeting card with bold geometric shapes">
+                <h3>Abstract Geometry Card</h3>
+                <p>Vibrant colors and striking geometric patterns for a contemporary statement.</p>
+                <a href="/products.html#abstract-geometry">View Details</a>
+            </article>
+        </section>
+
+        <section class="testimonials" aria-labelledby="testimonials-heading">
+            <h2 id="testimonials-heading">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <blockquote class="testimonial-card">
+                    <p>"The quality of these cards is unmatched. My friends loved the personalized touch!"</p>
+                    <cite class="author">— Emma L., New York</cite>
+                </blockquote>
+                <blockquote class="testimonial-card">
+                    <p>"I ordered a custom gift box for my wedding, and it was a stunning centerpiece!"</p>
+                    <cite class="author">— Carlos M., Los Angeles</cite>
+                </blockquote>
+                <blockquote class="testimonial-card">
+                    <p>"Fast shipping, beautiful packaging, and the cards are truly unique."</p>
+                    <cite class="author">— Priya S., Chicago</cite>
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="/privacy-policy.html">Privacy Policy</a> |
+            <a href="/terms-conditions.html">Terms & Conditions</a> |
+            <a href="/contact.html">Contact Us</a>
+        </nav>
+        <div class="social-icons" aria-label="Social media links">
+            <a href="https://facebook.com" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://twitter.com" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://instagram.com" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2024 Artisan Crafts. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const toggleBtn = document.querySelector('.nav-toggle');
+        const navMenu = document.getElementById('primary-menu');
+
+        toggleBtn.addEventListener('click', () => {
+            const expanded = toggleBtn.getAttribute('aria-expanded') === 'true' || false;
+            toggleBtn.setAttribute('aria-expanded', !expanded);
+            navMenu.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

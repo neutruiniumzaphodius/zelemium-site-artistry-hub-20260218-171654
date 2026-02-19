@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional web development services offering modern, responsive, and secure websites.">
+    <meta name="keywords" content="web development, responsive design, SEO, security, accessibility">
+    <meta name="author" content="Your Company Name">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/; img-src 'self' data:; connect-src 'self'">
+    <title>Professional Web Development Services</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p1V6Uj6Z9e+1cO6B0K7W8nT6V1J9h4KkzJ1j3g8aHcC5e+6Q6V7RZK8xZ6c8lL2U5v9Qh+8g2pD6j3L6h7a5A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        :root {
+            --color-primary: #0d6efd;
+            --color-secondary: #6c757d;
+            --color-success: #198754;
+            --color-danger: #dc3545;
+            --color-light: #f8f9fa;
+            --color-dark: #212529;
+            --font-primary: 'Inter', sans-serif;
+            --font-secondary: 'Roboto', sans-serif;
+            --space-1: .25rem;
+            --space-2: .5rem;
+            --space-3: 1rem;
+            --space-4: 1.5rem;
+            --space-5: 3rem;
+            --max-width: 1200px;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            line-height: 1.5;
+            color: var(--color-dark);
+            background-color: var(--color-light);
+        }
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        a:hover, a:focus {
+            text-decoration: underline;
+        }
+        header, nav, main, footer, section {
+            display: block;
+        }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: #fff;
+            padding: var(--space-2) var(--space-3);
+            z-index: 100;
+            transition: top .3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--space-3) 0;
+        }
+        header {
+            background: var(--color-primary);
+            color: #fff;
+            padding: var(--space-4) 0;
+        }
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: var(--space-3);
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            color: #fff;
+            font-weight: 600;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-primary);
+                flex-direction: column;
+                align-items: flex-start;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height .3s ease-out;
+            }
+            .nav-links.open {
+                max-height: 300px;
+                padding: var(--space-3);
+            }
+        }
+        .hero {
+            text-align: center;
+            padding: var(--space-5) var(--space-3);
+            background: url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+            color: #fff;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-2);
+        }
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: var(--space-3);
+        }
+        .btn-primary {
+            background: var(--color-success);
+            color: #fff;
+            border: none;
+            padding: var(--space-2) var(--space-4);
+            border-radius: .25rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: #157347;
+        }
+        .features, .services, .pricing, .contact {
+            padding: var(--space-5) var(--space-3);
+            background: var(--color-light);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-4);
+            font-family: var(--font-secondary);
+        }
+        .grid {
+            display: grid;
+            gap: var(--space-4);
+        }
+        .features .grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .features .card {
+            background: #fff;
+            padding: var(--space-3);
+            border-radius: .5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,.1);
+            text-align: center;
+        }
+        .features .card i {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+        .services .grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        .service-card {
+            background: #fff;
+            border-radius: .5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,.1);
+        }
+        .service-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .service-card .content {
+            padding: var(--space-3);
+        }
+        .pricing .grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .pricing-card {
+            background: #fff;
+            border: 2px solid var(--color-primary);
+            border-radius: .5rem;
+            text-align: center;
+            padding: var(--space-4);
+            box-shadow: 0 2px 5px rgba(0,0,0,.1);
+        }
+        .pricing-card h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+        .pricing-card .price {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin: var(--space-3) 0;
+        }
+        .contact form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: var(--space-4);
+            border-radius: .5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,.1);
+            display: grid;
+            gap: var(--space-3);
+        }
+        .contact label {
+            font-weight: 600;
+        }
+        .contact input,
+        .contact textarea,
+        .contact select {
+            width: 100%;
+            padding: var(--space-2);
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            font-family: var(--font-primary);
+        }
+        .contact button {
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            padding: var(--space-2) var(--space-4);
+            border-radius: .25rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .contact button:hover, .contact button:focus {
+            background: #0b5ed7;
+        }
+        footer {
+            background: var(--color-dark);
+            color: #fff;
+            padding: var(--space-4) 0;
+            text-align: center;
+        }
+        .social-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: 0;
+            margin: var(--space-3) 0 0;
+        }
+        .social-links a {
+            color: #fff;
+            font-size: 1.25rem;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <a href="/" class="logo">YourCompany</a>
+                <button class="nav-toggle" aria-controls="primaryMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="primaryMenu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1>Professional Web Development Services</h1>
+                <p>Creating modern, responsive, and secure websites tailored to your business needs.</p>
+                <a href="#contact" class="btn-primary">Get a Free Quote</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Us</h2>
+                <p>At YourCompany, we specialize in delivering high‑quality web solutions that combine cutting‑edge technology with user‑centric design. Our team of experienced developers, designers, and SEO specialists works together to ensure every project exceeds expectations.</p>
+                <p>We pride ourselves on transparent communication, timely delivery, and ongoing support to keep your digital presence thriving.</p>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Key Features</h2>
+                <div class="grid">
+                    <div class="card">
+                        <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                        <h3>Responsive Design</h3>
+                        <p>Seamless experiences across all devices and screen sizes.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        <h3>Robust Security</h3>
+                        <p>Built‑in protection against common web threats.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <h3>SEO Optimized</h3>
+                        <p>Technical SEO best practices for higher search rankings.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-rocket" aria-hidden="true"></i>
+                        <h3>Performance Focused</h3>
+                        <p>Fast load times and efficient code for a smooth user experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="grid">
+                    <article class="service-card">
+                        <img src="https://images.pexels.com/photos/3184299/pexels-photo-3184299.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Responsive Web Design">
+                        <div class="content">
+                            <h3>Responsive Web Design</h3>
+                            <p>Crafting adaptable layouts that look great on any device.</p>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="https://images.pexels.com/photos/3184529/pexels-photo-3184529.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="E‑Commerce Solutions">
+                        <div class="content">
+                            <h3>E‑Commerce Solutions</h3>
+                            <p>Secure, scalable online stores that drive sales and conversions.</p>
+                        </div>
+                    </article>
+                    <article class="service-card">
+                        <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Custom Web Applications">
+                        <div class="content">
+                            <h3>Custom Web Applications</h3>
+                            <p>Tailored solutions to automate processes and enhance productivity.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">Pricing Plans</h2>
+                <div class="grid">
+                    <div class="pricing-card">
+                        <h3>Starter</h3>
+                        <p class="price">$499</p>
+                        <ul>
+                            <li>5 Pages</li>
+                            <li>Basic SEO</li>
+                            <li>Email Support</li>
+                        </ul>
+                        <button class="btn-primary">Select</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Business</h3>
+                        <p class="price">$1499</p>
+                        <ul>
+                            <li>15 Pages</li>
+                            <li>Advanced SEO</li>
+                            <li>Phone & Email Support</li>
+                        </ul>
+                        <button class="btn-primary">Select</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Enterprise</h3>
+                        <p class="price">$2999</p>
+                        <ul>
+                            <li>Unlimited Pages</li>
+                            <li>Full SEO Suite</li>
+                            <li>24/7 Dedicated Support</li>
+                        </ul>
+                        <button class="btn-primary">Select</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <form action="/submit-form" method="POST" novalidate>
+                    <input type="hidden" name="csrf_token" value="PLACEHOLDER_CSRF_TOKEN">
+                    <div>
+                        <label for="name">Name <span class="sr-only">(required)</span></label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required aria-required="true">
+                    </div>
+                    <div>
+                        <label for="email">Email <span class="sr-only">(required)</span></label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required aria-required="true">
+                    </div>
+                    <div>
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service">
+                            <option value="responsive-design">Responsive Web Design</option>
+                            <option value="ecommerce">E‑Commerce Solutions</option>
+                            <option value="custom-app">Custom Web Applications</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </div>
+                    <div id="recaptcha-container" class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 YourCompany. All rights reserved.</p>
+            <ul class="social-links" aria-label="Social media links">
+                <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+            navToggle.setAttribute('aria-expanded', !expanded);
+            navLinks.classList.toggle('open');
+        });
+
+        // Simple form validation fallback for browsers without built‑in validation
+        const form = document.querySelector('.contact form');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const requiredFields = form.querySelectorAll('[required]');
+                let valid = true;
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        valid = false;
+                        field.classList.add('invalid');
+                    } else {
+                        field.classList.remove('invalid');
+                    }
+                });
+                if (!valid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

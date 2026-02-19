@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing – Crafty Creations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2A5F9E;
+            --color-primary-dark: #1C3E6E;
+            --color-bg: #F9FAFC;
+            --color-text: #212529;
+            --color-muted: #6C757D;
+            --color-white: #FFFFFF;
+            --color-success: #28A745;
+            --color-danger: #DC3545;
+            --space-4: 0.25rem;
+            --space-8: 0.5rem;
+            --space-12: 0.75rem;
+            --space-16: 1rem;
+            --space-24: 1.5rem;
+            --space-32: 2rem;
+            --radius-4: 4px;
+            --radius-8: 8px;
+            --font-primary: 'Inter', sans-serif;
+            --transition: 0.2s ease-in-out;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        a:hover, a:focus {
+            text-decoration: underline;
+            outline: none;
+        }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--space-8) var(--space-12);
+            z-index: 100;
+            transition: top var(--transition);
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        header {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--space-16) var(--space-24);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        nav.main-nav {
+            margin-top: var(--space-8);
+        }
+        nav.main-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: var(--space-12);
+        }
+        nav.main-nav a {
+            color: var(--color-white);
+            font-weight: 600;
+        }
+        nav.breadcrumbs {
+            background: var(--color-white);
+            padding: var(--space-8) var(--space-24);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        nav.breadcrumbs ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: var(--space-4);
+            font-size: 0.875rem;
+        }
+        nav.breadcrumbs li::after {
+            content: "/";
+            margin-left: var(--space-4);
+            color: var(--color-muted);
+        }
+        nav.breadcrumbs li:last-child::after {
+            content: "";
+        }
+        main {
+            max-width: 1200px;
+            margin: var(--space-24) auto;
+            padding: 0 var(--space-24);
+        }
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+            display: block;
+        }
+        .pricing-table thead {
+            background: var(--color-primary-dark);
+            color: var(--color-white);
+        }
+        .pricing-table th,
+        .pricing-table td {
+            padding: var(--space-12);
+            text-align: left;
+            border: 1px solid #dee2e6;
+        }
+        .pricing-table th {
+            font-weight: 600;
+        }
+        .pricing-table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .pricing-table .highlight {
+            background: var(--color-success);
+            color: var(--color-white);
+            font-weight: 700;
+        }
+        .pricing-table .highlight a {
+            color: var(--color-white);
+        }
+        .cta-button {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-4);
+            font-weight: 600;
+            text-align: center;
+            margin-top: var(--space-16);
+            transition: background var(--transition);
+        }
+        .cta-button:hover,
+        .cta-button:focus {
+            background: var(--color-primary-dark);
+        }
+        footer {
+            background: var(--color-primary-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: var(--space-24);
+            font-size: 0.875rem;
+        }
+        @media (min-width: 768px) {
+            .pricing-table {
+                display: table;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header>
+        <h1>Crafty Creations Pricing</h1>
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav aria-label="Breadcrumbs" class="breadcrumbs">
+        <ul class="breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li>Pricing</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <section>
+            <h2>Compare Our Plans</h2>
+            <table class="pricing-table" role="grid" aria-label="Pricing comparison table">
+                <thead>
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">Basic</th>
+                        <th scope="col">Standard</th>
+                        <th scope="col">Premium</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Price per Month</td>
+                        <td>$9.99</td>
+                        <td>$19.99</td>
+                        <td class="highlight">$29.99</td>
+                    </tr>
+                    <tr>
+                        <td>Projects Allowed</td>
+                        <td>5</td>
+                        <td>15</td>
+                        <td class="highlight">Unlimited</td>
+                    </tr>
+                    <tr>
+                        <td>Support</td>
+                        <td>Email</td>
+                        <td>Email &amp; Chat</td>
+                        <td class="highlight">24/7 Phone</td>
+                    </tr>
+                    <tr>
+                        <td>Storage</td>
+                        <td>10 GB</td>
+                        <td>100 GB</td>
+                        <td class="highlight">1 TB</td>
+                    </tr>
+                    <tr>
+                        <td>Advanced Analytics</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                        <td class="highlight">Yes</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td colspan="3" style="text-align:center;">
+                            <a href="signup.html" class="cta-button">Choose Your Plan</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        © 2024 Crafty Creations. All rights reserved.<br>
+        <a href="privacy-policy.html" style="color: var(--color-white);">Privacy Policy</a> |
+        <a href="terms-conditions.html" style="color: var(--color-white);">Terms &amp; Conditions</a>
+    </footer>
+</body>
+</html>

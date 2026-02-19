@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Crafts & Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#084a7e;
+  --color-secondary:#f4f4f4;
+  --color-accent:#ff6600;
+  --text-color:#333;
+  --bg-color:#fff;
+  --spacing:1rem;
+  --max-width:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Roboto',sans-serif;
+  line-height:1.6;
+  color:var(--text-color);
+  background:var(--bg-color);
+}
+a{color:var(--color-primary);text-decoration:none;}
+a:hover{color:var(--color-accent);}
+header{
+  background:var(--color-primary);
+  color:#fff;
+  padding:var(--spacing);
+}
+header .container{display:flex;align-items:center;justify-content:space-between;}
+nav ul{list-style:none;display:flex;gap:var(--spacing);}
+nav a{color:#fff;padding:0.5rem 1rem;}
+nav a:focus{outline:2px solid #fff;}
+main{padding:var(--spacing);max-width:var(--max-width);margin:auto;}
+section{margin-bottom:2rem;}
+h1,h2,h3{margin-bottom:0.5rem;}
+h1{font-size:2rem;}
+h2{font-size:1.5rem;}
+h3{font-size:1.25rem;}
+button,input[type="submit"]{
+  background:var(--color-primary);
+  color:#fff;
+  border:none;
+  padding:0.5rem 1rem;
+  cursor:pointer;
+}
+button:hover,input[type="submit"]:hover{background:var(--color-accent);}
+footer{
+  background:#222;
+  color:#ccc;
+  text-align:center;
+  padding:var(--spacing);
+}
+.skip-link{
+  position:absolute;
+  top:-40px;
+  left:0;
+  background:#000;
+  color:#fff;
+  padding:0.5rem;
+  z-index:100;
+}
+.skip-link:focus{top:0;}
+.breadcrumb{
+  display:flex;
+  gap:0.5rem;
+  margin-bottom:var(--spacing);
+}
+.breadcrumb a{color:#fff;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:var(--spacing);
+}
+.card{
+  border:1px solid #ddd;
+  padding:var(--spacing);
+  border-radius:4px;
+  background:#fff;
+}
+.table-responsive{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th,td{border:1px solid #ddd;padding:0.5rem;text-align:left;}
+th{background:#f4f4f4;}
+@media(max-width:600px){
+  nav ul{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<a href="#maincontent" class="skip-link">Skip to content</a>
+<header>
+  <div class="container">
+    <h1>Artisan Crafts</h1>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="maincontent">
+  <nav aria-label="Breadcrumb" class="breadcrumb">
+    <ul>
+      <li><a href="#home">Home</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <h2>Welcome to Artisan Crafts</h2>
+    <p>Discover unique handcrafted cards, gifts, and custom designs crafted with love and creativity.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Custom Greeting Cards</h3>
+        <p>Personalized cards for any occasion.</p>
+      </div>
+      <div class="card">
+        <h3>Handcrafted Gifts</h3>
+        <p>Unique gifts perfect for loved ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We are a dedicated team of artisans focused on delivering high-quality, eco-friendly products.</p>
+    <p>Our mission is to blend creativity with sustainability, offering items that bring joy while respecting the planet.</p>
+    <img src="placeholder.jpg" alt="Artisan workshop" style="width:100%;max-width:600px;margin-top:var(--spacing);">
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <nav aria-label="Services navigation">
+      <ul class="grid">
+        <li><a href="#service1" class="card">Custom Card Design</a></li>
+        <li><a href="#service2" class="card">Personalized Gifts</a></li>
+        <li><a href="#service3" class="card">Digital Printing</a></li>
+        <li><a href="#service4" class="card">Event Planning</a></li>
+      </ul>
+    </nav>
+    <article id="service1">
+      <h3>Custom Card Design</h3>
+      <p>We create bespoke cards tailored to your needs.</p>
+    </article>
+    <article id="service2">
+      <h3>Personalized Gifts</h3>
+      <p>Unique gifts crafted to make any occasion special.</p>
+    </article>
+    <article id="service3">
+      <h3>Digital Printing</h3>
+      <p>High-quality prints for all your designs.</p>
+    </article>
+    <article id="service4">
+      <h3>Event Planning</h3>
+      <p>Full-service planning for memorable events.</p>
+    </article>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Features</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic</td>
+            <td>Standard design, 5 cards</td>
+            <td>$49</td>
+          </tr>
+          <tr>
+            <td>Standard</td>
+            <td>Custom artwork, 10 cards</td>
+            <td>$99</td>
+          </tr>
+          <tr>
+            <td>Premium</td>
+            <td>Full customization, 20 cards</td>
+            <td>$179</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form action="#" method="post">
+      <div class="grid">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+      </div>
+      <input type="submit" value="Send Message">
+    </form>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Features</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic</td>
+            <td>Standard design, 5 cards</td>
+            <td>$49</td>
+          </tr>
+          <tr>
+            <td>Standard</td>
+            <td>Custom artwork, 10 cards</td>
+            <td>$99</td>
+          </tr>
+          <tr>
+            <td>Premium</td>
+            <td>Full customization, 20 cards</td>
+            <td>$179</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form action="#" method="post">
+      <div class="grid">
+        <div>
+          <label for="cname">Name</label>
+          <input type="text" id="cname" name="name" required>
+        </div>
+        <div>
+          <label for="cemail">Email</label>
+          <input type="email" id="cemail" name="email" required>
+        </div>
+        <div>
+          <label for="cphone">Phone</label>
+          <input type="tel" id="cphone" name="phone">
+        </div>
+        <div>
+          <label for="cmessage">Message</label>
+          <textarea id="cmessage" name="message" rows="4" required></textarea>
+        </div>
+      </div>
+      <input type="submit" value="Send Message">
+    </form>
+  </section>
+
+  <section id="blog">
+    <h2>Blog</h2>
+    <article class="card">
+      <h3>Latest Trends in Handcrafted Gifts</h3>
+      <p>Explore the newest designs and materials shaping the industry.</p>
+      <a href="#">Read more</a>
+    </article>
+    <article class="card">
+      <h3>How to Choose Eco-Friendly Materials</h3>
+      <p>Tips for selecting sustainable options for your projects.</p>
+      <a href="#">Read more</a>
+    </article>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2024 Artisan Crafts. All rights reserved.</p>
+</footer>
+</body>
+</html>

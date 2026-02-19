@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing – Modern Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #0d6efd;
+            --color-primary-dark: #0a58ca;
+            --color-bg: #f8f9fa;
+            --color-text: #212529;
+            --color-heading: #0a0a0a;
+            --color-link: #0d6efd;
+            --color-link-hover: #0a58ca;
+            --color-contrast: #ffffff;
+            --space-4: .5rem;
+            --space-8: 1rem;
+            --space-16: 2rem;
+            --font-base: 'Inter', sans-serif;
+            --radius: .25rem;
+            --transition: .2s ease-in-out;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font-base);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+        a { color: var(--color-link); text-decoration: none; transition: var(--transition); }
+        a:hover, a:focus { color: var(--color-link-hover); text-decoration: underline; }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: var(--color-contrast);
+            padding: var(--space-4) var(--space-8);
+            z-index: 100;
+            transition: top var(--transition);
+        }
+        .skip-link:focus { top: 0; }
+        header {
+            background: var(--color-primary);
+            color: var(--color-contrast);
+            padding: var(--space-8);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-8);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-8); }
+        nav a { color: var(--color-contrast); font-weight: 600; }
+        nav a:hover, nav a:focus { color: var(--color-contrast); text-decoration: underline; }
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .25rem;
+            font-size: .875rem;
+            margin: var(--space-8) 0;
+        }
+        .breadcrumb a { color: var(--color-text); }
+        .breadcrumb a:hover, .breadcrumb a:focus { text-decoration: underline; }
+        main { padding: var(--space-16) 0; }
+        h1 { font-size: 2rem; margin-bottom: var(--space-8); color: var(--color-heading); }
+        .pricing-table {
+            display: grid;
+            gap: var(--space-8);
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+        }
+        .pricing-card {
+            border: 2px solid var(--color-primary);
+            border-radius: var(--radius);
+            padding: var(--space-16);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #fff;
+        }
+        .pricing-card h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--color-primary);
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: var(--space-8) 0;
+            color: var(--color-primary-dark);
+        }
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-8) 0;
+            flex-grow: 1;
+        }
+        .features li {
+            margin-bottom: .5rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .features li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+        .cta-button {
+            display: inline-block;
+            text-align: center;
+            background: var(--color-primary);
+            color: var(--color-contrast);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .cta-button:hover, .cta-button:focus {
+            background: var(--color-primary-dark);
+        }
+        footer {
+            background: #212529;
+            color: #adb5bd;
+            padding: var(--space-16) 0;
+            font-size: .875rem;
+        }
+        footer a { color: #fff; }
+        footer a:hover, footer a:focus { text-decoration: underline; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#maincontent" class="skip-link">Skip to content</a>
+    <header>
+        <div class="container">
+            <div class="logo" aria-label="Company Logo">Modern Solutions</div>
+            <nav aria-label="Primary navigation">
+                <ul class="navbar" id="mainNav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav aria-label="Breadcrumb" class="container">
+        <ul class="breadcrumb" role="list">
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Pricing</li>
+        </ul>
+    </nav>
+    <main id="maincontent" tabindex="-1">
+        <div class="container">
+            <h1>Our Pricing Plans</h1>
+            <section class="pricing-table" aria-label="Pricing comparison">
+                <article class="pricing-card" aria-labelledby="basic-plan">
+                    <h2 id="basic-plan">Basic</h2>
+                    <p class="price">$19<span aria-hidden="true">/mo</span></p>
+                    <ul class="features" aria-label="Features of Basic plan">
+                        <li>5 Projects</li>
+                        <li>10 GB Storage</li>
+                        <li>Email Support</li>
+                    </ul>
+                    <a href="checkout.html?plan=basic" class="cta-button">Choose Basic</a>
+                </article>
+                <article class="pricing-card" aria-labelledby="standard-plan">
+                    <h2 id="standard-plan">Standard</h2>
+                    <p class="price">$49<span aria-hidden="true">/mo</span></p>
+                    <ul class="features" aria-label="Features of Standard plan">
+                        <li>Unlimited Projects</li>
+                        <li>100 GB Storage</li>
+                        <li>Priority Email Support</li>
+                        <li>Analytics Dashboard</li>
+                    </ul>
+                    <a href="checkout.html?plan=standard" class="cta-button">Choose Standard</a>
+                </article>
+                <article class="pricing-card" aria-labelledby="premium-plan">
+                    <h2 id="premium-plan">Premium</h2>
+                    <p class="price">$99<span aria-hidden="true">/mo</span></p>
+                    <ul class="features" aria-label="Features of Premium plan">
+                        <li>Unlimited Projects</li>
+                        <li>1 TB Storage</li>
+                        <li>24/7 Phone Support</li>
+                        <li>Advanced Analytics</li>
+                        <li>Custom Integrations</li>
+                    </ul>
+                    <a href="checkout.html?plan=premium" class="cta-button">Choose Premium</a>
+                </article>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Modern Solutions. All rights reserved.</p>
+            <p>
+                <a href="privacy-policy.html">Privacy Policy</a> |
+                <a href="terms-conditions.html">Terms &amp; Conditions</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crafted with love – explore our collection of handmade greeting cards and discover the perfect design for every occasion.">
+  <meta name="keywords" content="greeting cards, handmade cards, custom cards, birthday cards, holiday cards, personalized cards">
+  <title>Handcrafted Greeting Cards – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --color-primary: #5b5b5b;
+      --color-secondary: #e0e0e0;
+      --color-accent: #2a2a2a;
+      --color-bg: #fafafa;
+      --color-text: #333;
+      --color-white: #fff;
+      --spacing-1: 0.5rem;
+      --spacing-2: 1rem;
+      --spacing-3: 1.5rem;
+      --spacing-4: 2rem;
+      --radius: 8px;
+      --font-primary: 'Nunito', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--spacing-1) var(--spacing-2);
+      z-index: 100;
+      transition: top 0.3s;
+    }
+    .skip-link:focus { top: 0; }
+    header {
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: var(--spacing-3) var(--spacing-2);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-2);
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .navbar ul {
+      display: flex;
+      gap: var(--spacing-3);
+    }
+    .navbar a {
+      color: var(--color-white);
+      font-weight: 600;
+    }
+    .navbar a:hover,
+    .navbar a:focus {
+      color: var(--color-secondary);
+    }
+    .hero {
+      text-align: center;
+      padding: var(--spacing-4) var(--spacing-2);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-2);
+    }
+    .hero p {
+      font-size: 1.125rem;
+      margin-bottom: var(--spacing-3);
+    }
+    .hero .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-white);
+      border: none;
+      padding: var(--spacing-2) var(--spacing-3);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hero .btn-primary:hover,
+    .hero .btn-primary:focus {
+      background: var(--color-primary);
+    }
+    .section {
+      padding: var(--spacing-4) var(--spacing-2);
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: var(--spacing-4);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-3);
+    }
+    .card {
+      background: var(--color-white);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .card-content {
+      padding: var(--spacing-3);
+      flex-grow: 1;
+    }
+    .card-content h3 {
+      margin-bottom: var(--spacing-2);
+      font-size: 1.25rem;
+      color: var(--color-primary);
+    }
+    .card-content p {
+      font-size: 0.95rem;
+      margin-bottom: var(--spacing-3);
+    }
+    .card-content .btn-secondary {
+      align-self: flex-start;
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      padding: var(--spacing-1) var(--spacing-2);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .card-content .btn-secondary:hover,
+    .card-content .btn-secondary:focus {
+      background: var(--color-accent);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--spacing-4);
+    }
+    .feature {
+      background: var(--color-white);
+      padding: var(--spacing-3);
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .feature i {
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin-bottom: var(--spacing-2);
+    }
+    .feature h3 {
+      margin-bottom: var(--spacing-1);
+      font-size: 1.125rem;
+    }
+    .feature p {
+      font-size: 0.9rem;
+    }
+    .testimonials {
+      background: var(--color-secondary);
+      padding: var(--spacing-4) var(--spacing-2);
+    }
+    .testimonial {
+      max-width: 800px;
+      margin: 0 auto var(--spacing-4);
+      text-align: center;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: var(--spacing-2);
+    }
+    .testimonial h4 {
+      font-weight: 600;
+    }
+    .pricing {
+      background: var(--color-white);
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--spacing-3);
+    }
+    .pricing-table th,
+    .pricing-table td {
+      border: 1px solid #ddd;
+      padding: var(--spacing-2);
+      text-align: center;
+    }
+    .pricing-table th {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .pricing-table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .contact {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .contact form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--spacing-2);
+    }
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: var(--spacing-2);
+      border: none;
+      border-radius: var(--radius);
+      font-family: inherit;
+    }
+    .contact button {
+      background: var(--color-accent);
+      color: var(--color-white);
+      border: none;
+      padding: var(--spacing-2);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .contact button:hover,
+    .contact button:focus {
+      background: var(--color-secondary);
+    }
+    footer {
+      background: var(--color-accent);
+      color: var(--color-white);
+      text-align: center;
+      padding: var(--spacing-3);
+    }
+    footer a {
+      color: var(--color-white);
+      margin: 0 var(--spacing-1);
+    }
+    @media (max-width: 768px) {
+      .navbar ul {
+        flex-direction: column;
+        gap: var(--spacing-2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header>
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home"><i class="fas fa-home" aria-hidden="true"></i><span class="sr-only">Home</span></a></li>
+          <li><a href="#about"><i class="fas fa-info-circle" aria-hidden="true"></i><span class="sr-only">About</span></a></li>
+          <li><a href="#services"><i class="fas fa-concierge-bell" aria-hidden="true"></i><span class="sr-only">Services</span></a></li>
+          <li><a href="#testimonials"><i class="fas fa-comment-dots" aria-hidden="true"></i><span class="sr-only">Testimonials</span></a></li>
+          <li><a href="#pricing"><i class="fas fa-tags" aria-hidden="true"></i><span class="sr-only">Pricing</span></a></li>
+          <li><a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i><span class="sr-only">Contact</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>Handcrafted Greeting Cards</h1>
+        <p>Discover our collection of handmade cards, perfect for any occasion.</p>
+        <button class="btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});">Explore More</button>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About Our Cards</h2>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.pexels.com/photos/1316940/pexels-photo-1316940.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Handmade card with floral design" loading="lazy">
+            <div class="card-content">
+              <h3>Unique Designs</h3>
+              <p>Each card is crafted with love and attention to detail.</p>
+              <button class="btn-secondary">Learn More</button>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.pexels.com/photos/1054623/pexels-photo-1054623.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Collection of greeting cards on a wooden table" loading="lazy">
+            <div class="card-content">
+              <h3>Premium Quality</h3>
+              <p>We use high-quality materials to ensure lasting memories.</p>
+              <button class="btn-secondary">Learn More</button>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.pexels.com/photos/1040891/pexels-photo-1040891.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Close-up of a hand writing a greeting card" loading="lazy">
+            <div class="card-content">
+              <h3>Personal Touch</h3>
+              <p>Add a personal message to make it truly special.</p>
+              <button class="btn-secondary">Learn More</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <div class="features">
+          <div class="feature">
+            <i class="fas fa-paint-brush" aria-hidden="true"></i>
+            <h3>Custom Designs</h3>
+            <p>Tailor-made cards to match any theme.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-truck" aria-hidden="true"></i>
+            <h3>Fast Shipping</h3>
+            <p>Quick delivery to your doorstep.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-heart" aria-hidden="true"></i>
+            <h3>Handmade with Love</h3>
+            <p>Each card is crafted with care.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-recycle" aria-hidden="true"></i>
+            <h3>Eco Friendly</h3>
+            <p>Sustainable materials for a greener planet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial">
+          <p>"The cards are absolutely beautiful and arrived quickly!"</p>
+          <h4>- Alex Johnson</h4>
+        </div>
+        <div class="testimonial">
+          <p>"I love the personal touch. Perfect for any occasion!"</p>
+          <h4>- Maria Garcia</h4>
+        </div>
+        <div class="testimonial">
+          <p>"High-quality materials and stunning designs. Highly recommend!"</p>
+          <h4>- Lee Wang</h4>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Pricing Plans</h2>
+        <table class="pricing-table" aria-label="Pricing comparison">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Features</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Basic</td>
+              <td>Standard cards, 5 designs</td>
+              <td>$19.99</td>
+            </tr>
+            <tr>
+              <td>Premium</td>
+              <td>Custom designs, free shipping</td>
+              <td>$39.99</td>
+            </tr>
+            <tr>
+              <td>Deluxe</td>
+              <td>All features, priority support</td>
+              <td>$59.99</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <form action="#" method="post" aria-label="Contact form">
+          <label for="name" class="sr-only">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required aria-required="true">
+          <label for="email" class="sr-only">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your Email" required aria-required="true">
+          <label for="message" class="sr-only">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your Message" required aria-required="true"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 Handcrafted Greeting Cards. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Simple focus outline fix for mouse users
+    const focusableElements = 'a, button, input, textarea, select';
+    document.body.addEventListener('mousedown', () => {
+      document.body.classList.add('using-mouse');
+    });
+    document.body.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        document.body.classList.remove('using-mouse');
+      }
+    });
+  </script>
+</body>
+</html>

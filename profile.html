@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern, responsive, secure, and accessible web design showcasing services, pricing, and contact options.">
+  <title>Creative Agency – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --color-primary: #0d6efd;
+      --color-secondary: #6c757d;
+      --color-success: #198754;
+      --color-danger: #dc3545;
+      --color-light: #f8f9fa;
+      --color-dark: #212529;
+      --font-primary: 'Inter', sans-serif;
+      --font-secondary: 'Roboto', sans-serif;
+      --radius: 0.5rem;
+      --transition: 0.3s ease;
+      --max-width: 1200px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-primary: #0d6efd;
+        --color-light: #212529;
+        --color-dark: #f8f9fa;
+        --color-secondary: #adb5bd;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-primary);
+      line-height: 1.6;
+      background: var(--color-light);
+      color: var(--color-dark);
+    }
+    a { color: var(--color-primary); text-decoration: none; transition: var(--transition); }
+    a:hover, a:focus { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    header, nav, main, footer { padding: 1rem; }
+    .container { max-width: var(--max-width); margin: 0 auto; }
+    .skip-link { position: absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .skip-link:focus { left:0; top:0; width:auto; height:auto; padding:0.5rem 1rem; background:#fff; color:#000; z-index:1000; }
+    /* Navigation */
+    .site-nav { display:flex; justify-content:space-between; align-items:center; background: var(--color-primary); color:#fff; }
+    .site-nav a { color:#fff; }
+    .site-nav ul { display:flex; gap:1rem; list-style:none; }
+    .site-nav .logo { font-size:1.5rem; font-weight:700; }
+    .site-nav .menu-toggle { display:none; font-size:1.5rem; cursor:pointer; }
+    /* Breadcrumbs */
+    .breadcrumb { display:flex; flex-wrap:wrap; gap:0.5rem; font-size:0.9rem; margin-bottom:1rem; }
+    .breadcrumb a { color:var(--color-secondary); }
+    .breadcrumb a:hover { color:var(--color-primary); }
+    .breadcrumb span { color:var(--color-dark); }
+    /* Hero */
+    .hero { background: url('https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; color:#fff; text-align:center; padding:4rem 1rem; }
+    .hero h1 { font-size:2.5rem; margin-bottom:0.5rem; }
+    .hero p { font-size:1.2rem; margin-bottom:1.5rem; }
+    .hero .cta { background: var(--color-success); color:#fff; padding:0.75rem 1.5rem; border-radius:var(--radius); font-weight:600; }
+    /* Sections */
+    section { padding:3rem 1rem; }
+    .section-title { text-align:center; margin-bottom:2rem; font-size:2rem; }
+    .grid { display:grid; gap:2rem; }
+    @media (min-width:768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .site-nav .menu-toggle { display:none; }
+    }
+    @media (max-width:767px) {
+      .site-nav ul { flex-direction:column; display:none; background:var(--color-primary); position:absolute; top:100%; left:0; width:100%; }
+      .site-nav ul.show { display:flex; }
+      .site-nav .menu-toggle { display:block; }
+    }
+    /* Cards */
+    .card { background:#fff; border-radius:var(--radius); box-shadow:0 2px 8px rgba(0,0,0,0.1); overflow:hidden; display:flex; flex-direction:column; }
+    .card img { width:100%; height:200px; object-fit:cover; }
+    .card-body { padding:1rem; flex-grow:1; display:flex; flex-direction:column; }
+    .card-title { font-size:1.25rem; margin-bottom:0.5rem; }
+    .card-text { flex-grow:1; }
+    .card .btn { margin-top:1rem; align-self:flex-start; background:var(--color-primary); color:#fff; padding:0.5rem 1rem; border-radius:var(--radius); }
+    /* Pricing Table */
+    .pricing-table { width:100%; border-collapse:collapse; margin-top:2rem; }
+    .pricing-table th, .pricing-table td { padding:1rem; border:1px solid #dee2e6; text-align:center; }
+    .pricing-table th { background:var(--color-primary); color:#fff; }
+    .pricing-table tr:nth-child(even) { background:#f8f9fa; }
+    /* Form */
+    .contact-form { max-width:600px; margin:0 auto; background:#fff; padding:2rem; border-radius:var(--radius); box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    .contact-form label { display:block; margin-bottom:0.5rem; font-weight:600; }
+    .contact-form input, .contact-form textarea, .contact-form select { width:100%; padding:0.5rem; border:1px solid #ced4da; border-radius:var(--radius); margin-bottom:1rem; font-family:var(--font-secondary); }
+    .contact-form button { background:var(--color-success); color:#fff; border:none; padding:0.75rem 1.5rem; border-radius:var(--radius); cursor:pointer; }
+    .contact-form button:hover { background:#157347; }
+    /* Footer */
+    footer { background:var(--color-dark); color:#fff; text-align:center; padding:2rem 1rem; }
+    .social-links a { margin:0 0.5rem; font-size:1.5rem; color:#fff; }
+    .social-links a:hover { color:var(--color-primary); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-nav" role="banner">
+    <div class="container">
+      <div class="logo"><a href="#" aria-label="Creative Agency Home">Creative<span style="color:var(--color-success);">Agency</span></a></div>
+      <button class="menu-toggle" aria-controls="primary-nav" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i><span class="visually-hidden">Menu</span></button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ul class="breadcrumb">
+      <li><a href="#">Home</a></li>
+      <li aria-current="page">Landing Page</li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section id="home" class="hero" aria-label="Hero section">
+      <div class="container">
+        <h1>Welcome to Creative Agency</h1>
+        <p>Your vision, our expertise – together we create digital experiences that inspire.</p>
+        <a href="#services" class="cta">Explore Our Services</a>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="section-title">About Us</h2>
+        <div class="grid grid-2">
+          <div>
+            <p>At Creative Agency, we combine design, technology, and strategy to deliver solutions that drive growth. Our multidisciplinary team works closely with clients to understand their goals and translate them into compelling digital experiences.</p>
+            <p>Founded in 2010, we have helped over 200 brands across various industries achieve their digital transformation objectives.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Creative team brainstorming" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title" class="section-title">Our Services</h2>
+        <div class="grid grid-3">
+          <article class="card" role="region" aria-label="Web Development">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Code on a laptop" loading="lazy">
+            <div class="card-body">
+              <h3 class="card-title">Web Development</h3>
+              <p class="card-text">Responsive, SEO‑friendly websites built with the latest technologies.</p>
+              <a href="#contact" class="btn">Get a Quote</a>
+            </div>
+          </article>
+          <article class="card" role="region" aria-label="Mobile Apps">
+            <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=800&q=80" alt="Mobile app on a smartphone" loading="lazy">
+            <div class="card-body">
+              <h3 class="card-title">Mobile Apps</h3>
+              <p class="card-text">iOS and Android applications delivering seamless user experiences.</p>
+              <a href="#contact" class="btn">Get a Quote</a>
+            </div>
+          </article>
+          <article class="card" role="region" aria-label="Digital Marketing">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Digital marketing concept" loading="lazy">
+            <div class="card-body">
+              <h3 class="card-title">Digital Marketing</h3>
+              <p class="card-text">Data‑driven strategies to increase visibility and conversion rates.</p>
+              <a href="#contact" class="btn">Get a Quote</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title" class="section-title">Pricing Plans</h2>
+        <table class="pricing-table" role="table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Features</th>
+              <th>Price</th>
+              <th>Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Starter</td>
+              <td>Basic website, 5 pages, SEO setup</td>
+              <td>$999</td>
+              <td>Email</td>
+            </tr>
+            <tr>
+              <td>Professional</td>
+              <td>Custom design, up to 20 pages, SEO, analytics</td>
+              <td>$2,999</td>
+              <td>Email & Phone</td>
+            </tr>
+            <tr>
+              <td>Enterprise</td>
+              <td>Full suite, unlimited pages, SEO, analytics, dedicated manager</td>
+              <td>$7,999</td>
+              <td>24/7 Phone & Chat</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="section-title">Contact Us</h2>
+        <form class="contact-form" action="#" method="post" novalidate>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required aria-required="true">
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required aria-required="true">
+
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required aria-required="true">
+            <option value="">Select a subject</option>
+            <option value="inquiry">General Inquiry</option>
+            <option value="quote">Request a Quote</option>
+            <option value="support">Support</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your message…" required aria-required="true"></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p>&copy; 2024 Creative Agency. All rights reserved.</p>
+      <div class="social-links" aria-label="Social media links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('nav ul');
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true' || false;
+      toggleBtn.setAttribute('aria-expanded', !expanded);
+      navMenu.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

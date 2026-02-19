@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Your Company</title>
+    <style>
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+        body {font-family:Arial,Helvetica,sans-serif; line-height:1.5; background:#f9f9f9; color:#333;}
+        a {color:#0066cc; text-decoration:none;}
+        a:hover {text-decoration:underline;}
+        .skip-link {position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;}
+        .skip-link:focus {position:static; left:0; width:auto; height:auto; background:#fff; padding:8px; border:2px solid #000; z-index:1000;}
+        header {background:#004080; color:#fff; padding:1rem;}
+        header .container {display:flex; align-items:center; justify-content:space-between;}
+        .logo {font-size:1.5rem; font-weight:bold;}
+        nav.main-nav ul {list-style:none; display:flex; gap:1rem;}
+        nav.main-nav a {color:#fff; font-weight:600;}
+        nav.breadcrumb {margin:1rem 0;}
+        nav.breadcrumb ul {list-style:none; display:flex; flex-wrap:wrap; gap:0.5rem;}
+        nav.breadcrumb li::after {content:"/"; margin-left:0.5rem;}
+        nav.breadcrumb li:last-child::after {content:"";}
+        main {padding:1rem; max-width:1200px; margin:auto;}
+        h1 {font-size:2rem; margin-bottom:1rem; color:#004080;}
+        .pricing-table {display:grid; gap:1rem; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));}
+        .plan {border:1px solid #ccc; border-radius:4px; background:#fff; padding:1rem; display:flex; flex-direction:column; justify-content:space-between;}
+        .plan-header {font-size:1.25rem; margin-bottom:0.5rem; color:#004080;}
+        .plan-price {font-size:2rem; font-weight:bold; margin:0.5rem 0; color:#d9534f;}
+        .plan-features {list-style:none; margin:0.5rem 0; flex-grow:1;}
+        .plan-features li {margin-bottom:0.25rem;}
+        .plan-cta {margin-top:1rem;}
+        .plan-cta button {background:#0066cc; color:#fff; border:none; padding:0.5rem 1rem; cursor:pointer; border-radius:4px;}
+        .plan-cta button:hover {background:#0055a3;}
+        footer {background:#004080; color:#fff; text-align:center; padding:1rem; margin-top:2rem;}
+        @media (prefers-contrast: more) {
+            body {color:#000; background:#fff;}
+            header, footer {background:#003060;}
+            a {color:#0066ff;}
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <div class="container">
+            <div class="logo">Your Company</div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <nav aria-label="Breadcrumbs" class="breadcrumb-nav">
+        <ul class="breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li>Pricing</li>
+        </ul>
+    </nav>
+    <main id="main-content">
+        <h1>Pricing Plans</h1>
+        <section class="pricing-table" aria-label="Pricing comparison">
+            <article class="plan" aria-labelledby="plan-basic-title">
+                <h2 id="plan-basic-title" class="plan-header">Basic</h2>
+                <p class="plan-price">$9<span aria-hidden="true">/mo</span><span class="sr-only"> per month</span></p>
+                <ul class="plan-features">
+                    <li>Feature A</li>
+                    <li>Feature B</li>
+                    <li>Feature C</li>
+                </ul>
+                <div class="plan-cta"><button type="button">Choose Basic</button></div>
+            </article>
+            <article class="plan" aria-labelledby="plan-standard-title">
+                <h2 id="plan-standard-title" class="plan-header">Standard</h2>
+                <p class="plan-price">$29<span aria-hidden="true">/mo</span><span class="sr-only"> per month</span></p>
+                <ul class="plan-features">
+                    <li>Feature A</li>
+                    <li>Feature B</li>
+                    <li>Feature C</li>
+                    <li>Feature D</li>
+                </ul>
+                <div class="plan-cta"><button type="button">Choose Standard</button></div>
+            </article>
+            <article class="plan" aria-labelledby="plan-premium-title">
+                <h2 id="plan-premium-title" class="plan-header">Premium</h2>
+                <p class="plan-price">$59<span aria-hidden="true">/mo</span><span class="sr-only"> per month</span></p>
+                <ul class="plan-features">
+                    <li>Feature A</li>
+                    <li>Feature B</li>
+                    <li>Feature C</li>
+                    <li>Feature D</li>
+                    <li>Feature E</li>
+                </ul>
+                <div class="plan-cta"><button type="button">Choose Premium</button></div>
+            </article>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Your Company. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Artisan Crafts – Handcrafted greeting cards, invitations, and custom designs for all occasions.">
+    <title>Artisan Crafts – Handcrafted Greeting Cards & Invitations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --color-primary: #2c3e50;
+            --color-secondary: #e74c3c;
+            --color-light: #ffffff;
+            --color-dark: #2c3e50;
+            --space-4: 0.25rem;
+            --space-8: 0.5rem;
+            --space-16: 1rem;
+            --space-24: 1.5rem;
+            --space-32: 2rem;
+            --font-primary: 'Open Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            line-height: 1.5;
+            color: var(--color-dark);
+            background-color: var(--color-light);
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus {
+            text-decoration: underline;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: var(--color-light);
+            padding: var(--space-8) var(--space-16);
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        header {
+            background: var(--color-primary);
+            color: var(--color-light);
+            padding: var(--space-32) var(--space-16);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav {
+            margin-top: var(--space-16);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-16);
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: var(--space-32) var(--space-16);
+        }
+
+        .hero h1 {
+            margin: 0 0 var(--space-16);
+            font-size: 2.5rem;
+            color: var(--color-light);
+        }
+
+        .hero p {
+            margin: 0 0 var(--space-24);
+            font-size: 1.125rem;
+            color: var(--color-light);
+        }
+
+        .hero button {
+            background: var(--color-secondary);
+            color: var(--color-light);
+            border: none;
+            padding: var(--space-8) var(--space-24);
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .hero button:hover,
+        .hero button:focus {
+            background: #c0392b;
+        }
+
+        .features,
+        .services,
+        .testimonials,
+        .pricing,
+        .cta {
+            padding: var(--space-32) var(--space-16);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-24);
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-24);
+        }
+
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .feature-item,
+        .service-item {
+            background: var(--color-light);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: var(--space-16);
+            text-align: center;
+        }
+
+        .feature-item img,
+        .service-item img {
+            max-width: 80px;
+            margin-bottom: var(--space-8);
+        }
+
+        .testimonial-item {
+            background: var(--color-light);
+            border-left: 4px solid var(--color-secondary);
+            padding: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-24);
+        }
+
+        .pricing-table th,
+        .pricing-table td {
+            border: 1px solid #ddd;
+            padding: var(--space-8);
+            text-align: left;
+        }
+
+        .pricing-table th {
+            background: var(--color-primary);
+            color: var(--color-light);
+        }
+
+        .pricing-table td {
+            background: var(--color-light);
+        }
+
+        .cta {
+            background: var(--color-secondary);
+            color: var(--color-light);
+            text-align: center;
+            padding: var(--space-32) var(--space-16);
+        }
+
+        .cta button {
+            background: var(--color-primary);
+            color: var(--color-light);
+            border: none;
+            padding: var(--space-8) var(--space-24);
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .cta button:hover,
+        .cta button:focus {
+            background: #1a252f;
+        }
+
+        footer {
+            background: var(--color-dark);
+            color: var(--color-light);
+            padding: var(--space-32) var(--space-16);
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--color-light);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <header>
+        <div class="container" id="top">
+            <h1 class="logo">Artisan Crafts</h1>
+            <nav aria-label="Main navigation">
+                <ul class="navbar" id="mainNav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Handcrafted Greeting Cards & Invitations</h1>
+                <p>Unique designs for every special moment.</p>
+                <button type="button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Get Started</button>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Features</h2>
+                <div class="grid features-grid">
+                    <article class="feature-item">
+                        <img src="images/customizable.png" alt="Customizable cards icon">
+                        <h3>Customizable Designs</h3>
+                        <p>Tailor each card to your exact specifications.</p>
+                    </article>
+                    <article class="feature-item">
+                        <img src="images/premium-quality.png" alt="Premium quality icon">
+                        <h3>Premium Quality</h3>
+                        <p>High‑grade paper and inks for a lasting impression.</p>
+                    </article>
+                    <article class="feature-item">
+                        <img src="images/fast-shipping.png" alt="Fast shipping icon">
+                        <h3>Fast Shipping</h3>
+                        <p>Prompt delivery to ensure your events stay on schedule.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <div class="container">
+                <h2 class="section-title">Services</h2>
+                <div class="grid services-grid">
+                    <article class="service-item">
+                        <img src="images/online-order.png" alt="Online order icon">
+                        <h3>Online Ordering</h3>
+                        <p>Easy ordering through our secure website.</p>
+                    </article>
+                    <article class="service-item">
+                        <img src="images/custom-quote.png" alt="Custom quote icon">
+                        <h3>Custom Quotes</h3>
+                        <p>Personalized quotes for bulk orders.</p>
+                    </article>
+                    <article class="service-item">
+                        <img src="images/support.png" alt="Customer support icon">
+                        <h3>24/7 Support</h3>
+                        <p>Our team is ready to help whenever you need.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <article class="testimonial-item">
+                    <p>"The cards were beautiful and arrived earlier than expected!"</p>
+                    <footer>— Alex R.</footer>
+                </article>
+                <article class="testimonial-item">
+                    <p>"Excellent customer service and high‑quality products."</p>
+                    <footer>— Maya K.</footer>
+                </article>
+            </div>
+        </section>
+
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <h2 class="section-title">Pricing</h2>
+                <table class="pricing-table" role="table" aria-label="Pricing comparison">
+                    <thead>
+                        <tr>
+                            <th scope="col">Plan</th>
+                            <th scope="col">Features</th>
+                            <th scope="col">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Basic</td>
+                            <td>Standard designs, 5 cards</td>
+                            <td>$49</td>
+                        </tr>
+                        <tr>
+                            <td>Premium</td>
+                            <td>Custom designs, 15 cards, free shipping</td>
+                            <td>$149</td>
+                        </tr>
+                        <tr>
+                            <td>Enterprise</td>
+                            <td>Unlimited designs, bulk discounts, priority support</td>
+                            <td>Contact us</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cta" id="contact">
+            <div class="container">
+                <h2>Ready to Create Your Perfect Card?</h2>
+                <p>Contact us today to discuss your custom design needs.</p>
+                <button type="button" onclick="alert('Thank you! We will get back to you shortly.');">Contact Us</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Artisan Crafts. All rights reserved.</p>
+            <nav aria-label="Footer navigation">
+                <ul class="footer-nav">
+                    <li><a href="#privacy-policy">Privacy Policy</a></li>
+                    <li><a href="#terms-conditions">Terms & Conditions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
